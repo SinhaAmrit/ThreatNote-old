@@ -456,7 +456,7 @@ export function ExportButton({
       toast({
         variant: "destructive",
         title: "No Content",
-        description: "Generate preview first before copying HTML."
+        description: "Create advisories first before copying HTML.",
       });
       return;
     }
@@ -476,13 +476,13 @@ export function ExportButton({
       await navigator.clipboard.writeText(htmlContent);
       toast({
         title: "HTML Copied",
-        description: "Outlook-ready HTML copied to clipboard successfully."
+        description: "Outlook-ready HTML copied to clipboard successfully.",
       });
     } catch (error) {
       toast({
         variant: "destructive",
         title: "Copy Failed",
-        description: "Failed to copy HTML to clipboard."
+        description: "Failed to copy HTML to clipboard.",
       });
     } finally {
       setIsExporting(false);
@@ -494,6 +494,21 @@ export function ExportButton({
         variant: "destructive",
         title: "No Content",
         description: "Generate preview first before downloading HTML."
+      });
+      return;
+    }
+    const hasRequiredFields = advisories.every(
+      (advisory) =>
+        advisory.name?.trim() &&
+        advisory.summary?.trim() &&
+        advisory.mitigation?.trim()
+    );
+    if (!hasRequiredFields) {
+      toast({
+        variant: "destructive",
+        title: "Missing Required Fields",
+        description:
+          "Please fill in all required fields (Name, Summary, Mitigation) for all advisories.",
       });
       return;
     }
